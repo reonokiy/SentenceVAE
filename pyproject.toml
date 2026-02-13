@@ -5,12 +5,25 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "accelerate>=1.12.0",
-    "numpy>=2.4.0",
-    "pyyaml>=6.0.3",
-    "pyyaml-include>=2.2",
-    "tensorboard>=2.20.0",
-    "torch>=2.9.1",
-    "tqdm>=4.67.1",
-    "transformers>=4.57.3",
+  "accelerate>=1.12.0",
+  "numpy>=2.4.0",
+  "pyyaml>=6.0.3",
+  "pyyaml-include>=2.2",
+  "tensorboard>=2.20.0",
+  "torch>=2.9.1",
+  "tqdm>=4.67.1",
+  "transformers>=4.57.3",
 ]
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+required-environments = [
+  "sys_platform == 'linux' and platform_machine == 'x86_64'"
+]
+
+[tool.uv.build-backend]
+module-name = "sentence_vae"
+module-root = ""

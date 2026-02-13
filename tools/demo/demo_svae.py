@@ -66,9 +66,9 @@ def main(args):
         end_id=ref_model_cfg.eos_token_id
     )
     exp_dir = f"exp/{expn}"
-    ckpt_list = os.listdir(exp_dir)
     ckpt = args.checkpoint
     if ckpt is None:
+        ckpt_list = os.listdir(exp_dir)
         for ckpt_path in ckpt_list:
             if "best" in ckpt_path:
                 ckpt_path = os.path.join(exp_dir, ckpt_path)

@@ -75,9 +75,9 @@ def main(args):
     )
 
     exp_dir = f"exp/SentenceVAE-{expn}"
-    ckpt_list = os.listdir(exp_dir)
     ckpt = args.checkpoint
     if ckpt is None:
+        ckpt_list = os.listdir(exp_dir)
         for ckpt_path in ckpt_list:
             if "best" in ckpt_path:
                 ckpt_path = os.path.join(exp_dir, ckpt_path)
